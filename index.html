@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LAGA HOLLOW × KYYAL</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:
+        radial-gradient(circle at top,#252525 0%,#090909 45%,#000 100%);
+    color:white;
+    min-height:100vh;
+}
+
+/* HEADER */
+
+.header{
+    text-align:center;
+    padding:35px 20px 25px;
+}
+
+.logo{
+    font-size:14px;
+    letter-spacing:4px;
+    color:#aaa;
+    margin-bottom:8px;
+}
+
+.title{
+    font-size:34px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.title span{
+    color:#ff2929;
+}
+
+.subtitle{
+    margin-top:8px;
+    color:#888;
+    font-size:13px;
+}
+
+
+/* CONTAINER */
+
+.container{
+    width:95%;
+    max-width:1000px;
+    margin:auto;
+}
+
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.stat{
+    background:linear-gradient(145deg,#181818,#0d0d0d);
+    border:1px solid #292929;
+    border-radius:18px;
+    padding:20px 10px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+.stat-number{
+    font-size:27px;
+    font-weight:900;
+}
+
+.stat-label{
+    color:#777;
+    font-size:11px;
+    margin-top:5px;
+    letter-spacing:1px;
+}
+
+
+/* SEARCH */
+
+.search-box{
+    margin-bottom:18px;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px 18px;
+    border-radius:14px;
+    border:1px solid #292929;
+    outline:none;
+    background:#111;
+    color:white;
+    font-size:14px;
+}
+
+.search-box input:focus{
+    border-color:#ff2929;
+}
+
+
+/* RANKING */
+
+.ranking{
+    background:linear-gradient(145deg,#151515,#0b0b0b);
+    border:1px solid #292929;
+    border-radius:22px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.section-title{
+    font-size:17px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+
+/* PLAYER */
+
+.player{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px;
+    margin-bottom:9px;
+    background:#101010;
+    border:1px solid #222;
+    border-radius:15px;
+    transition:.2s;
+}
+
+.player:hover{
+    transform:translateY(-2px);
+    border-color:#444;
+}
+
+.position{
+    width:35px;
+    text-align:center;
+    font-size:16px;
+    font-weight:bold;
+    color:#777;
+}
+
+.player-info{
+    flex:1;
+}
+
+.player-name{
+    font-weight:bold;
+    font-size:15px;
+}
+
+.player-status{
+    color:#666;
+    font-size:10px;
+    margin-top:4px;
+}
+
+
+/* TIER */
+
+.tier{
+    display:inline-block;
+    margin-top:6px;
+    padding:4px 10px;
+    border-radius:7px;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+
+/* WARNA TIER */
+
+.tier-C{
+    background:#333;
+    color:#bbb;
+}
+
+.tier-B{
+    background:#173b58;
+    color:#5db8ff;
+}
+
+.tier-A{
+    background:#193f24;
+    color:#62e37a;
+}
+
+.tier-S{
+    background:#594d14;
+    color:#ffe35c;
+}
+
+.tier-SS{
+    background:#5a2414;
+    color:#ff9c65;
+}
+
+.tier-SSS{
+    background:#5d1010;
+    color:#ff4545;
+    box-shadow:0 0 12px rgba(255,40,40,.35);
+}
+
+.tier-NONE{
+    background:#222;
+    color:#777;
+}
+
+
+/* WIN */
+
+.win-box{
+    text-align:center;
+    min-width:65px;
+}
+
+.win-number{
+    font-size:22px;
+    font-weight:900;
+    color:#ff3030;
+}
+
+.win-label{
+    font-size:9px;
+    color:#777;
+}
+
+
+/* TIER GUIDE */
+
+.tier-guide{
+    background:#111;
+    border:1px solid #292929;
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.tier-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:8px;
+    margin-top:15px;
+}
+
+.tier-card{
+    text-align:center;
+    padding:12px 5px;
+    background:#181818;
+    border-radius:10px;
+    border:1px solid #292929;
+}
+
+.tier-card strong{
+    display:block;
+    font-size:16px;
+}
+
+.tier-card small{
+    color:#777;
+    font-size:9px;
+}
+
+
+/* ADMIN */
+
+.admin-button{
+    width:100%;
+    padding:15px;
+    border-radius:14px;
+    border:1px solid #333;
+    background:#151515;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    margin-bottom:20px;
+}
+
+.admin-button:hover{
+    background:#222;
+}
+
+
+/* ADMIN PANEL */
+
+.admin-panel{
+    display:none;
+    background:#111;
+    border:1px solid #333;
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.admin-panel h2{
+    margin-bottom:15px;
+    font-size:18px;
+}
+
+.admin-panel input,
+.admin-panel select{
+    width:100%;
+    padding:13px;
+    margin-bottom:10px;
+    border-radius:10px;
+    border:1px solid #333;
+    background:#181818;
+    color:white;
+    outline:none;
+}
+
+.btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.btn-red{
+    background:#e32626;
+    color:white;
+}
+
+.btn-dark{
+    background:#292929;
+    color:white;
+    margin-top:8px;
+}
+
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    padding:25px;
+    color:#555;
+    font-size:11px;
+}
+
+.footer strong{
+    color:#888;
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .title{
+        font-size:27px;
+    }
+
+    .stats{
+        gap:7px;
+    }
+
+    .stat{
+        padding:15px 5px;
+    }
+
+    .stat-number{
+        font-size:21px;
+    }
+
+    .ranking{
+        padding:14px;
+    }
+
+    .player{
+        padding:12px 9px;
+    }
+
+    .player-name{
+        font-size:13px;
+    }
+
+    .win-number{
+        font-size:20px;
+    }
+
+    .tier-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<header class="header">
+
+    <div class="logo">
+        ⚔ LAGA HOLLOW × KYYAL ⚔
+    </div>
+
+    <div class="title">
+        JUMLAH <span>WIN</span>
+    </div>
+
+    <div class="subtitle">
+        SISTEM RANKING WS 1 VS 1 MEMBER HOLLOW
+    </div>
+
+</header>
+
+
+<div class="container">
+
+
+<!-- STATISTIK -->
+
+<div class="stats">
+
+    <div class="stat">
+
+        <div
+            class="stat-number"
+            id="totalPlayers">
+            15
+        </div>
+
+        <div class="stat-label">
+            TOTAL MEMBER
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div
+            class="stat-number"
+            id="totalWins">
+            0
+        </div>
+
+        <div class="stat-label">
+            TOTAL WIN
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div
+            class="stat-number"
+            id="topWin">
+            0
+        </div>
+
+        <div class="stat-label">
+            WIN TERTINGGI
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+    <input
+        type="text"
+        id="search"
+        placeholder="🔎 Cari nama player..."
+        oninput="render()">
+
+</div>
+
+
+<!-- RANKING -->
+
+<div class="ranking">
+
+    <div class="section-title">
+        🏆 RANKING MEMBER
+    </div>
+
+    <div id="playerList"></div>
+
+</div>
+
+
+<!-- TIER GUIDE -->
+
+<div class="tier-guide">
+
+    <div class="section-title">
+        ⚔️ SISTEM TIER
+    </div>
+
+    <div class="tier-grid">
+
+        <div class="tier-card">
+            <strong class="tier-C">C</strong>
+            <small>2 WIN</small>
+        </div>
+
+        <div class="tier-card">
+            <strong class="tier-B">B</strong>
+            <small>4 WIN</small>
+        </div>
+
+        <div class="tier-card">
+            <strong class="tier-A">A</strong>
+            <small>6 WIN</small>
+        </div>
+
+        <div class="tier-card">
+            <strong class="tier-S">S</strong>
+            <small>8 WIN</small>
+        </div>
+
+        <div class="tier-card">
+            <strong class="tier-SS">SS</strong>
+            <small>10 WIN</small>
+        </div>
+
+        <div class="tier-card">
+            <strong class="tier-SSS">SSS</strong>
+            <small>18 WIN</small>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN BUTTON -->
+
+<button
+    class="admin-button"
+    onclick="openAdmin()">
+
+    🔐 ADMIN PANEL
+
+</button>
+
+
+<!-- LOGIN ADMIN -->
+
+<div
+    class="admin-panel"
+    id="loginPanel">
+
+    <h2>
+        🔐 LOGIN ADMIN
+    </h2>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Masukkan password admin">
+
+    <button
+        class="btn btn-red"
+        onclick="login()">
+
+        LOGIN
+
+    </button>
+
+</div>
+
+
+<!-- ADMIN PANEL -->
+
+<div
+    class="admin-panel"
+    id="adminPanel">
+
+    <h2>
+        ⚙️ PANEL ADMIN
+    </h2>
+
+    <select id="playerSelect"></select>
+
+    <input
+        type="number"
+        id="winInput"
+        min="0"
+        placeholder="Jumlah WIN">
+
+    <button
+        class="btn btn-red"
+        onclick="saveWin()">
+
+        💾 SIMPAN WIN
+
+    </button>
+
+    <button
+        class="btn btn-dark"
+        onclick="logout()">
+
+        LOGOUT
+
+    </button>
+
+</div>
+
+
+</div>
+
+
+<div class="footer">
+
+    LAGA HOLLOW × KYYAL
+    <br>
+
+    <strong>
+        WS 1 VS 1 MEMBER SYSTEM
+    </strong>
+
+</div>
+
+
+
+<script>
+
+
+/* =========================
+   PASSWORD ADMIN
+========================= */
+
+const ADMIN_PASSWORD =
+    "HOLLOWADMIN";
+
+
+/* =========================
+   DATA PLAYER
+========================= */
+
+const players = [
+
+    "𝚂𝙷𝙸𝙺𝙸",
+    "𝚅𝙸𝙽𝚉",
+    "𝙿𝙰𝙳𝙸𝙻𝙼𝙰𝙶𝙰𝙽𝙶",
+    "𝚃𝙰𝚉𝚉",
+    "𝙽𝙰𝙽𝙰𝚈",
+    "𝙺𝙸𝙴𝙻𝚉𝚈",
+    "𝙷𝚈𝚄𝙽𝙶𝙹𝙰𝙽𝙶",
+    "𝙿𝚄𝚃𝚁𝙰",
+    "𝙰𝙱𝙰𝙼𝚉",
+    "𝚁𝙸𝙿𝙹𝙸𝙴",
+    "𝚁𝟺𝙺",
+    "𝙻𝙸𝙴𝙽𝙲𝙷𝙸𝙴𝙷",
+    "𝚁𝙰𝙵𝙵",
+    "𝙸𝙼𝚉𝚉",
+    "𝚆𝙸𝚁𝙰𝚂𝚃𝙾𝚁𝙴",
+    "𝚁𝙰𝙼𝙰",
+    "𝚂𝚄𝚉𝚈",
+    "𝙶𝙰𝙻𝙸𝙷",
+
+
+];
+
+
+/* =========================
+   DATA WIN
+========================= */
+
+let wins =
+    JSON.parse(
+        localStorage.getItem(
+            "lagaHollowWins"
+        )
+    ) || {};
+
+
+players.forEach(player => {
+
+    if(
+        wins[player] === undefined
+    ){
+
+        wins[player] = 0;
+
+    }
+
+});
+
+
+/* =========================
+   SISTEM TIER
+========================= */
+
+function getTier(win){
+
+    if(win >= 18){
+
+        return "SSS";
+
+    }
+
+    if(win >= 10){
+
+        return "SS";
+
+    }
+
+    if(win >= 8){
+
+        return "S";
+
+    }
+
+    if(win >= 6){
+
+        return "A";
+
+    }
+
+    if(win >= 4){
+
+        return "B";
+
+    }
+
+    if(win >= 2){
+
+        return "C";
+
+    }
+
+    return "NONE";
+
+}
+
+
+/* =========================
+   RENDER
+========================= */
+
+function render(){
+
+    const list =
+        document.getElementById(
+            "playerList"
+        );
+
+
+    const search =
+        document.getElementById(
+            "search"
+        ).value.toLowerCase();
+
+
+    const sorted =
+        [...players].sort(
+
+            (a,b) =>
+                wins[b] - wins[a]
+
+        );
+
+
+    list.innerHTML = "";
+
+
+    sorted.forEach(
+        (player,index)=>{
+
+        if(
+            !player
+            .toLowerCase()
+            .includes(search)
+        ){
+
+            return;
+
+        }
+
+
+        const tier =
+            getTier(wins[player]);
+
+
+        const tierClass =
+            tier === "NONE"
+            ? "tier-NONE"
+            : "tier-" + tier;
+
+
+        const tierText =
+            tier === "NONE"
+            ? "BELUM TIER"
+            : tier;
+
+
+        const div =
+            document.createElement(
+                "div"
+            );
+
+
+        div.className =
+            "player";
+
+
+        div.innerHTML = `
+
+            <div class="position">
+                #${index + 1}
+            </div>
+
+
+            <div class="player-info">
+
+                <div class="player-name">
+                    ${player}
+                </div>
+
+                <div class="player-status">
+                    MEMBER HOLLOW
+                </div>
+
+                <span class="tier ${tierClass}">
+                    ${tierText}
+                </span>
+
+            </div>
+
+
+            <div class="win-box">
+
+                <div class="win-number">
+                    ${wins[player]}
+                </div>
+
+                <div class="win-label">
+                    WIN
+                </div>
+
+            </div>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+
+    updateStats();
+
+}
+
+
+/* =========================
+   STATISTIK
+========================= */
+
+function updateStats(){
+
+    let total = 0;
+
+    let highest = 0;
+
+
+    players.forEach(player=>{
+
+        total += wins[player];
+
+
+        if(
+            wins[player] > highest
+        ){
+
+            highest =
+                wins[player];
+
+        }
+
+    });
+
+
+    document.getElementById(
+        "totalPlayers"
+    ).innerText =
+        players.length;
+
+
+    document.getElementById(
+        "totalWins"
+    ).innerText =
+        total;
+
+
+    document.getElementById(
+        "topWin"
+    ).innerText =
+        highest;
+
+}
+
+
+/* =========================
+   OPEN ADMIN
+========================= */
+
+function openAdmin(){
+
+    const login =
+        document.getElementById(
+            "loginPanel"
+        );
+
+    const admin =
+        document.getElementById(
+            "adminPanel"
+        );
+
+
+    if(
+        sessionStorage.getItem(
+            "hollowAdmin"
+        ) === "true"
+    ){
+
+        admin.style.display =
+            "block";
+
+        login.style.display =
+            "none";
+
+        return;
+
+    }
+
+
+    login.style.display =
+        login.style.display === "block"
+        ? "none"
+        : "block";
+
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+function login(){
+
+    const password =
+        document.getElementById(
+            "password"
+        ).value;
+
+
+    if(
+        password ===
+        ADMIN_PASSWORD
+    ){
+
+        sessionStorage.setItem(
+            "hollowAdmin",
+            "true"
+        );
+
+
+        document.getElementById(
+            "loginPanel"
+        ).style.display =
+            "none";
+
+
+        document.getElementById(
+            "adminPanel"
+        ).style.display =
+            "block";
+
+
+        loadAdminPlayers();
+
+
+        alert(
+            "LOGIN ADMIN BERHASIL!"
+        );
+
+    }
+
+    else{
+
+        alert(
+            "PASSWORD ADMIN SALAH!"
+        );
+
+    }
+
+}
+
+
+/* =========================
+   LOAD PLAYER ADMIN
+========================= */
+
+function loadAdminPlayers(){
+
+    const select =
+        document.getElementById(
+            "playerSelect"
+        );
+
+
+    select.innerHTML = "";
+
+
+    players.forEach(player=>{
+
+        const option =
+            document.createElement(
+                "option"
+            );
+
+
+        option.value =
+            player;
+
+
+        option.textContent =
+            player;
+
+
+        select.appendChild(
+            option
+        );
+
+    });
+
+
+    select.onchange =
+        loadSelectedPlayer;
+
+
+    loadSelectedPlayer();
+
+}
+
+
+/* =========================
+   LOAD WIN PLAYER
+========================= */
+
+function loadSelectedPlayer(){
+
+    const player =
+        document.getElementById(
+            "playerSelect"
+        ).value;
+
+
+    document.getElementById(
+        "winInput"
+    ).value =
+        wins[player];
+
+}
+
+
+/* =========================
+   SIMPAN WIN
+========================= */
+
+function saveWin(){
+
+    const player =
+        document.getElementById(
+            "playerSelect"
+        ).value;
+
+
+    const value =
+        parseInt(
+            document.getElementById(
+                "winInput"
+            ).value
+        );
+
+
+    if(
+        isNaN(value) ||
+        value < 0
+    ){
+
+        alert(
+            "Jumlah WIN tidak valid!"
+        );
+
+        return;
+
+    }
+
+
+    wins[player] =
+        value;
+
+
+    localStorage.setItem(
+
+        "lagaHollowWins",
+
+        JSON.stringify(wins)
+
+    );
+
+
+    render();
+
+
+    alert(
+        `${player} sekarang memiliki ${value} WIN dan tier ${getTier(value)}!`
+    );
+
+}
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+function logout(){
+
+    sessionStorage.removeItem(
+        "hollowAdmin"
+    );
+
+
+    document.getElementById(
+        "adminPanel"
+    ).style.display =
+        "none";
+
+
+    alert(
+        "ADMIN BERHASIL LOGOUT."
+    );
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+render();
+
+</script>
+
+</body>
+</html>
